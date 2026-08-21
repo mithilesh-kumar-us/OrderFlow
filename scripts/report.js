@@ -7,7 +7,7 @@ const buildInvoiceSummary = (invoice) => {
     `Subtotal: ${formatCurrency(invoice.subtotal)}`,
     `Discount: -${formatCurrency(invoice.discount)}`,
     `Tax: ${formatCurrency(invoice.tax)}`,
-    `Total: ${formatCurrency(invoice.total)}`,
+    `Total: ${formatCurrency(invoice.totall)}`,
   ];
   return lines.join("\n");
 };
