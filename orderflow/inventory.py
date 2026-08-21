@@ -1,0 +1,23 @@
+class InsufficientStockError(Exception):
+    pass
+
+
+class Inventory:
+    """In-memory stock tracker. Not thread-safe — fine for a single demo process."""
+
+    def __init__(self):
+        self._stock: dict[str, int] = {}
+
+    def stock_product(self, product_id: str, quantity: int) -> None:
+        self._stock[product_id] = self._stock.get(product_id, 0) + quantity
+
+    def check_stock(self, product_id: str, quantity: int) -> bool:
+        return self._stock.get(product_id, 0) >= quantity
+
+    def reserve_stock(self, product_id: str, quantity: int) -> None:
+        if not self.check_stock(product_id, quantity):
+            raise InsufficientStockError(
+                f"Not enough stock for {product_id}: requested {quantity}, "
+                f"available {self._stock.get(product_id, 0)}"
+            )
+        self._stock[product_id] -= quantity
