@@ -15,6 +15,7 @@ const buildInvoiceSummary = (invoice) => {
 const printReport = (orderId, invoice) => {
   console.log(`Invoice for order ${orderId}`);
   console.log(buildInvoiceSummary(invoice));
+  console.log(debugLogLevel);
 };
 
 module.exports = { formatCurrency, buildInvoiceSummary, printReport };
