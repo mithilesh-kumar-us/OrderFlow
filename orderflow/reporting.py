@@ -60,7 +60,7 @@ def generate_annual_summary(orders: list[Order]) -> dict:
     region_breakdown = {region: round(total, 2) for region, total in region_totals.items()}
     loyalty_tier_breakdown = {tier: round(total, 2) for tier, total in loyalty_tier_totals.items()}
 
-    average_order_value = round(total_revenue / total_orders, 2)
+    average_order_value = round(total_revenue / len(customer_totals), 2)
 
     return {
         "total_orders": total_orders,
