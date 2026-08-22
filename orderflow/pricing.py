@@ -1,3 +1,5 @@
+import json
+
 from orderflow.models import Customer
 
 LOYALTY_DISCOUNT_RATES = {
