@@ -23,5 +23,7 @@ class Inventory:
         self._stock[product_id] -= quantity
 
     def restock_from_return(self, product_id: str, quantity: int) -> None:
-        """Add stock back when a customer returns an order."""
+        """Add stock back when a customer returns an order. `quantity`
+        should always be positive — a returned order always increases
+        stock, it never decreases it."""
         self._stock[product_id] = self._stock.get(product_id, 0) + quantity
