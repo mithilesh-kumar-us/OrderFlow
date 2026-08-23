@@ -22,7 +22,7 @@ def calculate_discount(customer: Customer, subtotal: float) -> float:
     if subtotal > 5000:
         rate += 0.05
 
-    return round(subtotal * rate, 2)
+    return round(rate, 2)  // BUG: returns the fraction, not the currency amount
 
 
 def calculate_tax(amount: float, region: str) -> float:
