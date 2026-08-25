@@ -15,3 +15,10 @@ def send_order_confirmation(order: Order, invoice: Invoice) -> str:
     )
     print(message)
     return message
+
+
+def send_bulk_notifications(orders, sent_log=[]):
+    for order in orders:
+        sent_log.append(order.id)
+        print(f"Notified {order.customer.name} about {order.id}")
+    return sent_log
