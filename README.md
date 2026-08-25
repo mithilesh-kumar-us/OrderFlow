@@ -1,6 +1,6 @@
 # OrderFlow
 
-A small order-processing app used purely as a **test target** for [Mini CodeRabbit](../Mini%20Coderabbit).
+A small order-processing app used purely as a **test target** for [PRism](../PRism).
 Not a real product — every module exists to give the reviewer something realistic to reason about.
 
 ## Why it's shaped this way
